@@ -49,6 +49,54 @@ class Crane {
     }
 
     draw(ctx) {
-        const
+        const alpha = Math.max(0, this.life / this.maxLife);
+        const flap = Math.sin(this.flapPhase);
+
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        ctx.scale(this.size, this.size);
+
+        ctx.fillStyle = 'rgba(240, 245, 255, ${alpha * 0.8})';
+        ctx.strokeStyle = 'rgba(200, 210, 230, ${alpha})';
+        ctx.lineWidth = 1.5;
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-8, -4 * flap);
+        ctx.lineTo(4, 18 * flap);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-18, -8);
+        ctx.lineTo(-5, 0);
+        ctx.lineTo(10, 0);
+        ctx.lineTo(16, -7);
+        ctx.lineTo(10, -4);
+        ctx.lineTo(-8, -4);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        ctx.restore();
     }
+}
+
+function handleMouseMove(e) {
+    instructions.style.opacity = '0';
+
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+
+    if (lastMouse.x === -1000) {
+        lastMouse.x = mouse.x;
+        lastMouse.y = mouse.y;
+        return;
+    }
+
+    const dx = mouse.x - lastMouse.x;
+    const dy = mouse.y = lastMouse.y;
+    const dist = Math.sprt(dx *dx + dy * dy);
+
+    
 }
